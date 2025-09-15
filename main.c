@@ -60,11 +60,12 @@ void print_board(struct s_board board) {
 int parse_constraints(char *str, struct s_constraints constraints) {
     int size = constraints.size;
     int i = 0;
-    
+    printf("size = %d\n", size);    
     while (isspace(str[i])) i++;
     
     for (int num = 0; num < SCP_NUM_DIRECTIONS * size; num++) {
         if (!isdigit(str[i])) return 0;
+        if (str[i] - '0' > size) return 0;
         constraints.heights[num] = str[i] - '0';
         i++;
         while (isspace(str[i])) i++;

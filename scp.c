@@ -96,6 +96,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 3. Lower bounds for SCP_LEFT constraints
     for (int row = 0; row < size; row++) {
         int constraint = get_constraint(constraints, SCP_LEFT, row);
+        if (!constraint) continue; // a missing constraint is marked by a value of zero
         int shadow = 0;
         int count = 0;
         for (int column = 0; column < size; column++) {
@@ -113,6 +114,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 4. Lower bounds for SCP_RIGHT constraints
     for (int row = 0; row < size; row++) {
         int constraint = get_constraint(constraints, SCP_RIGHT, row);
+        if (!constraint) continue;
         int shadow = 0;
         int count = 0;
         for (int column = size - 1; column >= 0; column--) {
@@ -130,6 +132,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 5. Lower bounds for SCP_TOP constraints
     for (int column = 0; column < size; column++) {
         int constraint = get_constraint(constraints, SCP_TOP, column);
+        if (!constraint) continue;
         int shadow = 0;
         int count = 0;
         for (int row = 0; row < size; row++) {
@@ -147,6 +150,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 6. Lower bounds for SCP_BOTTOM constraints
     for (int column = 0; column < size; column++) {
         int constraint = get_constraint(constraints, SCP_BOTTOM, column);
+        if (!constraint) continue;
         int shadow = 0;
         int count = 0;
         for (int row = size - 1; row >= 0; row--) {
@@ -164,6 +168,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 7. Upper bounds for SCP_LEFT constraints
     for (int row = 0; row < size; row++) {
         int constraint = get_constraint(constraints, SCP_LEFT, row);
+        if (!constraint) continue;
         int shadow = 0;
         int hidden = 0;
         for (int column = 0; column < size; column++) {
@@ -178,6 +183,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 8. Upper bounds for SCP_RIGHT constraints
     for (int row = 0; row < size; row++) {
         int constraint = get_constraint(constraints, SCP_RIGHT, row);
+        if (!constraint) continue;
         int shadow = 0;
         int hidden = 0;
         for (int column = size - 1; column >= 0; column--) {
@@ -192,6 +198,7 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 10. Upper bounds for SCP_TOP constraints
     for (int column = 0; column < size; column++) {
         int constraint = get_constraint(constraints, SCP_TOP, column);
+        if (!constraint) continue;
         int shadow = 0;
         int hidden = 0;
         for (int row = 0; row < size; row++) {
@@ -206,9 +213,10 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
     // 11. Upper Bounds for SCP_BOTTOM constraints
     for (int column = 0; column < size; column++) {
         int constraint = get_constraint(constraints, SCP_BOTTOM, column);
+        if (!constraint) continue;
         int shadow = 0;
         int hidden = 0;
-        for (int row = size - 1; row >= size; row++) {
+        for (int row = size - 1; row >= 0; row--) {
             int height = get(board, row, column);
             if (height == 0) continue;
             if (height <= shadow) hidden++; else shadow = height;
