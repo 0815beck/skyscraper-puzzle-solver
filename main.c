@@ -46,14 +46,15 @@ int main(int argc, char *argv[]) {
 
 void print_board(struct s_board board) {
     int size = board.size;
-    printf("\n\n");
+    printf("\n");
     for (int row = 0; row < size; row++) {
+        printf("  ");
         for (int column = 0; column < size; column++) {
             printf("%d ", get(board, row, column));
         }
         printf("\n");
     }
-    printf("\n\n");
+    printf("\n");
 }
 
 int parse_constraints(char *str, struct s_constraints constraints) {

@@ -67,14 +67,14 @@ int constraints_fail(struct s_board board, struct s_constraints constraints) {
 
     // 1. There are no repeated numbers in a row
     for (int row = 0; row < size; row++) {
-        for (int height = 0; height <= size; size++) { 
+        for (int height = 0; height <= size; height++) { 
             count[height] = 0;
         }
         for (int column = 0; column < size; column++) {
             int height = get(board, row, column);
             count[height] += 1;
         }
-        for (int height = 1; height <= size; size++) {
+        for (int height = 1; height <= size; height++) {
             if (count[height] > 1) return 1;
         }
     }
